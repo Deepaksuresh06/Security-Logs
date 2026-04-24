@@ -5,10 +5,14 @@ const cors = require('cors');
 const db = require('./config/db');
 const app = express();
 
+const logRoutes = require('./routes/logRoutes');
+
 const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
+
+app.use('/api/logs', logRoutes);
 
 db.connect()
   .then(() => {
