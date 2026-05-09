@@ -2,7 +2,7 @@ const dotenv = require('dotenv');
 dotenv.config({path: './.env'});
 const express = require('express');
 const cors = require('cors');
-const db = require('./config/db');
+const connectDB = require('./config/db');
 const app = express();
 
 const logRoutes = require('./routes/logRoutes');
@@ -14,7 +14,7 @@ app.use(express.json());
 
 app.use('/api/logs', logRoutes);
 
-db.connect()
+connectDB()
   .then(() => {
     console.log('DB connected successfully');
   })

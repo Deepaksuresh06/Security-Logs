@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 
-const connect = async () => {
+const connectDB = async () => {
   try {
     await mongoose.connect(process.env.MONGODB_URI);
   } catch (err) {
@@ -9,4 +9,4 @@ const connect = async () => {
   }
 };
 
-module.exports = { connect };
+module.exports = connectDB;
