@@ -4,6 +4,8 @@ const { Worker } = require("bullmq");
 const LogFile = require("../models/logFileModel");
 const redisConnection = require("../config/redis");
 const connectDB = require("../config/db");
+const parsedLogModel = require("../models/ParsedLogModel");
+const fs = require("fs");
 
 connectDB();
 
@@ -19,10 +21,64 @@ const worker = new Worker(
     await LogFile.findByIdAndUpdate(logFileId, {
       status: "processing"
     });
-
+    
     console.log("Processing log file:", filePath);
+    
+    const fileContent = fs.readFileSync(filePath, "utf-8");
 
-    await new Promise((resolve) => setTimeout(resolve, 3000));
+    const lines = fileContent
+      .split("\n")
+      .map(l => l.trim())
+      .filter(Boolean);
+
+    const docs = [];
+    const invalidLogs = [];
+
+    for (const line of lines) {
+      const parts = line.split(" ");
+
+      if (parts.length < 4) {
+        invalidLogs.push({ reason: "too_short", line });
+        continue;
+      }
+
+      const date = parts[0];
+      const time = parts[1];
+      const level = parts[2];
+
+      const ip_address = parts[parts.length - 1];
+      const message = parts.slice(3, -1).join(" ");
+
+      const timestamp = new Date(`${date}T${time}`);
+
+      if (isNaN(timestamp.getTime())) {
+        invalidLogs.push({ reason: "invalid_date", line });
+        continue;
+      }
+
+      docs.push({
+        level,
+        message,
+        ip_address,
+        logFileId,
+        timestamp,
+      });
+    }
+
+    // 🚀 FAST BULK INSERT (10–50x improvement)
+    const result = await parsedLogModel.insertMany(docs, {
+      ordered: false, // keeps inserting even if one fails
+    });
+
+    // 🧠 DEBUGGING OUTPUT
+    console.log("Total lines:", lines.length);
+    console.log("Valid docs:", docs.length);
+    console.log("Inserted:", result.length);
+    console.log("Invalid logs:", invalidLogs.length);
+
+    if (invalidLogs.length > 0) {
+      console.log("Sample invalid log:", invalidLogs.slice(0, 3));
+    }
 
     await LogFile.findByIdAndUpdate(logFileId, {
       status: "completed"
