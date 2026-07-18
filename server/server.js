@@ -6,6 +6,8 @@ const connectDB = require('./config/db');
 const app = express();
 
 const logRoutes = require('./routes/logRoutes');
+const threatRoutes = require('./routes/threatRoute');
+const dashboardRoutes = require('./routes/dashboardRoutes');
 
 const PORT = process.env.PORT || 3000;
 
@@ -13,6 +15,8 @@ app.use(cors());
 app.use(express.json());
 
 app.use('/api/logs', logRoutes);
+app.use('/api/threats', threatRoutes);
+app.use('/api/dashboard', dashboardRoutes);
 
 connectDB()
   .then(() => {
