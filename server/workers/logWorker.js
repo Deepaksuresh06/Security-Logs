@@ -5,7 +5,7 @@ const LogFile = require("../models/logFileModel");
 const redisConnection = require("../config/redis");
 const connectDB = require("../config/db");
 const parsedLogModel = require("../models/ParsedLogModel");
-const fs = require("fs");
+const fs = require("fs"); 
 
 connectDB();
 
@@ -69,7 +69,7 @@ const worker = new Worker(
     const result = await parsedLogModel.insertMany(docs, {
       ordered: false, // keeps inserting even if one fails
     });
-
+      
     // 🧠 DEBUGGING OUTPUT
     console.log("Total lines:", lines.length);
     console.log("Valid docs:", docs.length);
@@ -78,6 +78,13 @@ const worker = new Worker(
 
     if (invalidLogs.length > 0) {
       console.log("Sample invalid log:", invalidLogs.slice(0, 3));
+    }
+
+    const threats = await detectThreat(logFileId);
+    console.log(`Detected ${threats.length} threats`);
+
+    if (threats.length > 0) {
+        await Threat.insertMany(threats);
     }
 
     await LogFile.findByIdAndUpdate(logFileId, {
