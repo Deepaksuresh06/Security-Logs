@@ -29,7 +29,55 @@ exports.uploadLogFile = async (req, res) => {
         console.error('Error uploading file:', err);
         res.status(500).json({
             success: false,
-            message: error.message
+            message: err.message
         });
     }
 };
+
+exports.getAllLogs = async (req, res) => {
+    try {
+        const uploadedFiles = await LogFile.find()
+            .select("originalName status fileSize createdAt")
+            .sort({createdAt: -1});
+            
+        if(uploadedFiles.length === 0) 
+            return res.status(200).json({
+                success: true,
+                uploadedFiles: []
+            });
+
+        return res.status(200).json({
+            success: true,
+            uploadedFiles
+        });
+    }
+    catch (err) {
+        console.log("Error in showing uploads :", err);
+        res.status(500).json({
+            success: false,
+            message: err.message
+        });
+    }
+}
+
+exports.getLogFile = async (req, res) => {
+    try {
+        const { logFileId } = req.params;
+
+        const uploadedFile = await LogFile.findById(logFileId);
+        if(!uploadedFile) 
+            return res.status(404).json({ message: "No Log File Found"} );
+
+        return res.status(200).json({
+            success: true,
+            uploadedFile
+        });
+    }
+    catch (err) {
+        console.log("Error occured :", err);
+        res.status(500).json({
+            success: false,
+            message: err.message
+        });
+    }
+}
