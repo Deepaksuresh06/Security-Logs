@@ -4,31 +4,26 @@ export default function Navbar() {
   return (
     <nav style={{ borderBottom: "1px solid #ddd", padding: "8px 12px" }}>
       <div style={{ display: "flex", alignItems: "center" }}>
-        <div style={{ fontWeight: 700 }}>Threat Detector</div>
+        <Link
+          to="/"
+          style={{
+              fontWeight: 700,
+              textDecoration: "none",
+              color: "black"
+          }}
+        >
+          Threat Detector
+        </Link>
 
         <ul
           style={{
-            listStyle: "none",
-            margin: 0,
-            padding: 0,
-            display: "flex",
-            gap: "16px",
-            alignItems: "center",
-            marginLeft: "auto",
+            listStyle: "none", margin: 0, padding: 0, display: "flex", gap: "16px", alignItems: "center", marginLeft: "auto",
           }}
         >
-          <li>
-            <a href="/">Dashboard</a>
-          </li>
-          <li>
-            <a href="/upload-logs">Upload Logs</a>
-          </li>
-          <li>
-            <a href="/upload-history">Upload History</a>
-          </li>
-          <li>
-            <a href="/threats">Threats</a>
-          </li>
+          <li> <Link to = "/">Dashboard</Link> </li>
+          <li> <Link to="/upload-logs">Upload Logs</Link> </li>
+          <li> <Link to="/upload-history">Upload History</Link> </li>
+          <li> <Link to="/threats">Threats</Link> </li>
         </ul>
       </div>
     </nav>
