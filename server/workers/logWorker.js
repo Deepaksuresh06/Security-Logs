@@ -6,6 +6,8 @@ const redisConnection = require("../config/redis");
 const connectDB = require("../config/db");
 const parsedLogModel = require("../models/ParsedLogModel");
 const fs = require("fs"); 
+const detectThreat = require("./detectThreat");
+const Threat = require("../models/ThreatsModel");
 
 connectDB();
 
@@ -44,7 +46,7 @@ const worker = new Worker(
 
       const date = parts[0];
       const time = parts[1];
-      const level = parts[2];
+      const level = parts[2].toLowerCase();
 
       const ip_address = parts[parts.length - 1];
       const message = parts.slice(3, -1).join(" ");
@@ -65,16 +67,29 @@ const worker = new Worker(
       });
     }
 
-    // 🚀 FAST BULK INSERT (10–50x improvement)
-    const result = await parsedLogModel.insertMany(docs, {
-      ordered: false, // keeps inserting even if one fails
-    });
-      
-    // 🧠 DEBUGGING OUTPUT
-    console.log("Total lines:", lines.length);
-    console.log("Valid docs:", docs.length);
+    console.log(docs[0]);
+
+    let result;
+    try {
+    result = await parsedLogModel.insertMany(docs);
     console.log("Inserted:", result.length);
-    console.log("Invalid logs:", invalidLogs.length);
+    } 
+    catch (err) {
+        console.error("INSERT ERROR:");
+        console.error(err);
+    }
+
+    console.log("=================================");
+    console.log("Docs length:", docs.length);
+    console.log("Result:", result);
+    console.log("Is Array:", Array.isArray(result));
+    console.log("Result length:", result.length);
+
+    console.log(
+        "Total ParsedLogs:",
+        await parsedLogModel.countDocuments()
+    );
+    console.log("=================================");
 
     if (invalidLogs.length > 0) {
       console.log("Sample invalid log:", invalidLogs.slice(0, 3));

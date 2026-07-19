@@ -1,10 +1,11 @@
 const ParsedLog = require("../models/ParsedLogModel");
+const mongoose = require("mongoose");
 
 async function detectBruteForce(logFileId) {
     const result = await ParsedLog.aggregate([
         {
             $match: {
-                logFileId,
+                logFileId: new mongoose.Types.ObjectId(logFileId),
                 message: { $regex: "Failed login", $options: "i" }
             }
         },
@@ -38,7 +39,7 @@ async function detectErrorSpike(logFileId) {
     const result = await ParsedLog.aggregate([
         {
             $match: {
-                logFileId,
+                logFileId: new mongoose.Types.ObjectId(logFileId),
                 level: "error"
             }
         },
@@ -73,9 +74,9 @@ async function detectSuspiciousAccess(logFileId) {
     const result = await ParsedLog.aggregate([
         {
             $match: {
-                logFileId,
+                logFileId: new mongoose.Types.ObjectId(logFileId),
                 message: {
-                    $regex: "Suspicious|admin",
+                    $regex: "Suspicious|Unauthorized access|admin",
                     $options: "i"
                 }
             }
@@ -105,6 +106,11 @@ async function detectSuspiciousAccess(logFileId) {
 }
 
 async function detectThreat(logFileId) {
+
+    console.log("Detecting threats for:", logFileId);
+    const count = await ParsedLog.countDocuments({ logFileId });
+    console.log("Parsed Logs Found:", count);
+
     const threats = [];
 
     threats.push(...await detectBruteForce(logFileId));

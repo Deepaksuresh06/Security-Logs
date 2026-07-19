@@ -3,7 +3,7 @@ const mongoose = require ('mongoose');
 const parsedLogSchema = new mongoose.Schema({
     level : {
         type: String,
-        enum: ['INFO', 'WARN', 'ERROR']
+        enum: ['info', 'warn', 'error']
     },
     message: String,
     ip_address: String,
