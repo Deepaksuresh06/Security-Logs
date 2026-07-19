@@ -1,5 +1,5 @@
 import React from "react";
-import UploadHistoryTable from "../components/UploadHistoryTable";
+import UploadTable from "../components/UploadTable";
 
 export default function UploadHistory() {
   return (

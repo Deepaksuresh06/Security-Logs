@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { getAllLogs } from "../services/api";
+import { getAllLogs } from "../api/api";
 import { useNavigate } from "react-router-dom";
 
 export default function UploadTable() {

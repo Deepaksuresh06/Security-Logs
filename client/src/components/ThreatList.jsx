@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { getThreatsByLog } from "../services/api";
+import { getThreatsByLog } from "../api/api";
 
 export default function ThreatList({ logFileId }) {
 

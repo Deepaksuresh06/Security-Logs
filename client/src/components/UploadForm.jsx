@@ -1,73 +1,116 @@
-import React, { useState } from "react";
-import { uploadLog } from "../services/api";
-import { useNavigate } from "react-router-dom";
+import React, { useState, useRef } from "react";
+import { uploadLog } from "../api/api";
 
 export default function UploadForm() {
 
-  const [file, setFile] = useState(null);
-  const [status, setStatus] = useState("");
+    const [file, setFile] = useState(null);
+    const [dragging, setDragging] = useState(false);
+    const [status, setStatus] = useState("");
 
-  const navigate = useNavigate();
+    const inputRef = useRef();
 
-  const handleUpload = async () => {
+    const handleFile = (selectedFile) => {
+        if (!selectedFile) return;
 
-    if (!file) {
-      setStatus("Please choose a file.");
-      return;
-    }
+        const extension = selectedFile.name.split(".").pop().toLowerCase();
 
-    try {
+        if (extension !== "txt" && extension !== "log") {
+            setStatus("Only .txt and .log files are allowed.");
+            return;
+        }
 
-      setStatus("Uploading...");
+        setFile(selectedFile);
+        setStatus("");
+    };
 
-      const formData = new FormData();
-      formData.append("file", file);
+    const handleDrop = (e) => {
+        e.preventDefault();
+        setDragging(false);
 
-      await uploadLog(formData);
+        const droppedFile = e.dataTransfer.files[0];
+        handleFile(droppedFile);
+    };
 
-      setStatus("Upload Successful.");
+    const handleUpload = async () => {
 
-      setTimeout(() => {
-        navigate("/upload-history");
-      }, 1000);
+        if (!file) {
+            setStatus("Please select a file.");
+            return;
+        }
 
-    } catch (err) {
+        try {
 
-      console.error(err);
-      setStatus("Upload Failed.");
+            setStatus("Uploading...");
 
-    }
+            const formData = new FormData();
+            formData.append("file", file);
 
-  };
+            await uploadLog(formData);
 
-  return (
-    <div>
+            setStatus("Upload Successful!");
 
-      <input
-        type="file"
-        accept=".txt,.log"
-        onChange={(e) => setFile(e.target.files[0])}
-      />
+            setFile(null);
 
-      <br />
-      <br />
+        } catch (err) {
 
-      {file && (
-        <p>
-          Selected File : {file.name}
-        </p>
-      )}
+            console.error(err);
+            setStatus("Upload Failed.");
 
-      <button onClick={handleUpload}>
-        Upload
-      </button>
+        }
 
-      <br />
-      <br />
+    };
 
-      <p>{status}</p>
+    return (
+        <div>
 
-    </div>
-  );
+            <div
+                onDragOver={(e) => {
+                    e.preventDefault();
+                    setDragging(true);
+                }}
+                onDragLeave={() => setDragging(false)}
+                onDrop={handleDrop}
+                onClick={() => inputRef.current.click()}
+                style={{
+                    border: "2px dashed gray",
+                    padding: "50px",
+                    textAlign: "center",
+                    cursor: "pointer",
+                    background: dragging ? "#f2f2f2" : "white"
+                }}
+            >
+
+                <h3>📂 Drag & Drop Log File Here</h3>
+
+                <p>or Click to Browse</p>
+
+                <input
+                    ref={inputRef}
+                    type="file"
+                    accept=".txt,.log"
+                    hidden
+                    onChange={(e) => handleFile(e.target.files[0])}
+                />
+
+            </div>
+
+            <br />
+
+            {file && (
+                <p>
+                    <strong>Selected File:</strong> {file.name}
+                </p>
+            )}
+
+            <button onClick={handleUpload}>
+                Upload
+            </button>
+
+            <br /><br />
+
+            <p>{status}</p>
+
+        </div>
+    );
 
 }

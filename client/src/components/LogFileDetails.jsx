@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { getLogById } from "../services/api";
+import { getLogById } from "../api/api";
 
 export default function LogFileDetails({ logFileId }) {
 
@@ -28,7 +28,7 @@ export default function LogFileDetails({ logFileId }) {
     return (
         <div>
             <h2>Log Information</h2>
-            
+
             <p>Filename : {log.originalName}</p>
             <p>Status : {log.status}</p>
             <p>File Size : {log.fileSize} bytes</p>

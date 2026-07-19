@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { getDashboardStats } from "../services/api";
+import { getDashboardStats } from "../api/api";
 
 export default function DashboardStats() {
   const [stats, setStats] = useState(null);
