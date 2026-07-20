@@ -81,12 +81,12 @@ export default function UploadTable() {
 
   return (
     <div className="cyber-card" style={{ padding: "0 0 1rem 0", overflow: "hidden" }}>
-      <div className="table-header-panel">
+      <div className="table-header-panel" style={{ padding: "1.5rem 1.75rem" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
           <FileText className="text-cyan" size={18} />
-          <h2>Archived Log Injections</h2>
+          <h2>Log Archive</h2>
         </div>
-        <span className="detail-tag">{logs.length} Total Logs</span>
+        <span className="detail-tag" style={{ padding: "0.25rem 0.875rem", borderRadius: "var(--radius-round, 999px)" }}>{logs.length} Logs</span>
       </div>
       <div className="table-container" style={{ border: "none", borderRadius: "0" }}>
         <table className="cyber-table">
@@ -114,13 +114,28 @@ export default function UploadTable() {
                   </span>
                 </td>
                 <td>{formatFileSize(log.fileSize)}</td>
-                <td>{new Date(log.createdAt).toLocaleString()}</td>
+                <td>
+                  <div className="uploaded-at-date">
+                    {new Date(log.createdAt).toLocaleDateString("en-US", {
+                      day: "numeric",
+                      month: "short",
+                      year: "numeric",
+                    })}
+                  </div>
+                  <div className="uploaded-at-time">
+                    {new Date(log.createdAt).toLocaleTimeString("en-US", {
+                      hour: "numeric",
+                      minute: "2-digit",
+                      hour12: true,
+                    })}
+                  </div>
+                </td>
                 <td style={{ textAlign: "right" }}>
                   <button
                     className="btn-cyber-outline btn-table-action"
                     onClick={() => navigate(`/logs/${log._id}`)}
                   >
-                    <Eye size={14} />
+                    <Eye size={15} />
                     <span>Inspect</span>
                   </button>
                 </td>
