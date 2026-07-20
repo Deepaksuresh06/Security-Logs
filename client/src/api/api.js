@@ -11,7 +11,7 @@ export const getDashboardStats = () => {
 
 // Upload Log
 export const uploadLog = (formData) => {
-  return api.post("/upload", formData);
+  return api.post("/logs/upload", formData);
 };
 
 // Upload History

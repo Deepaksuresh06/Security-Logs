@@ -23,7 +23,8 @@ exports.uploadLogFile = async (req, res) => {
             success: true,
             message: 'File uploaded successfully',
             file: newFile,
-            jobId: job.id
+            jobId: job.id,
+            logFileId : newFile._id.toString()
         });
     } catch (err) {
         console.error('Error uploading file:', err);
