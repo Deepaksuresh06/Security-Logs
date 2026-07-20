@@ -68,15 +68,15 @@ export default function DashboardStats() {
   }
 
   const severityData = [
-    { name: "High", value: stats.highThreats, color: "var(--cyber-red)" },
-    { name: "Medium", value: stats.mediumThreats, color: "var(--cyber-yellow)" },
-    { name: "Low", value: stats.lowThreats, color: "var(--cyber-blue)" },
+    { name: "High", value: stats.highThreats, color: "#EF4444" },
+    { name: "Medium", value: stats.mediumThreats, color: "#F59E0B" },
+    { name: "Low", value: stats.lowThreats, color: "#3B82F6" },
   ].filter(item => item.value > 0);
 
   const typeData = [
-    { name: "Brute Force", count: stats.bruteForce, color: "var(--cyber-cyan)" },
-    { name: "Error Spike", count: stats.errorSpike, color: "var(--cyber-purple)" },
-    { name: "Suspicious Access", count: stats.suspiciousAccess, color: "var(--cyber-yellow)" },
+    { name: "Brute Force", count: stats.bruteForce, color: "#EF4444" },
+    { name: "Error Spike", count: stats.errorSpike, color: "#F59E0B" },
+    { name: "Suspicious Access", count: stats.suspiciousAccess, color: "#3B82F6" },
   ];
 
   const hasThreats = stats.totalThreats > 0;
@@ -141,8 +141,8 @@ export default function DashboardStats() {
         {/* Severity Chart Card */}
         <div className="cyber-card chart-card">
           <div className="chart-header">
-            <h2>Severity Level Distribution</h2>
-            <span className="detail-tag">RISK SPREAD</span>
+            <h2>Threat Severity</h2>
+            <span className="detail-tag">SEVERITY</span>
           </div>
           <div className="chart-content">
             {hasThreats ? (
@@ -194,8 +194,8 @@ export default function DashboardStats() {
         {/* Threat Type Chart Card */}
         <div className="cyber-card chart-card">
           <div className="chart-header">
-            <h2>Threat Trigger Types</h2>
-            <span className="detail-tag">ATTACK SIGNATURES</span>
+            <h2>Attack Categories</h2>
+            <span className="detail-tag">CATEGORIES</span>
           </div>
           <div className="chart-content">
             {hasThreats ? (

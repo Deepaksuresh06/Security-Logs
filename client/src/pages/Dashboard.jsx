@@ -3,9 +3,7 @@ import DashboardStats from "../components/DashboardStats";
 
 export default function Dashboard() {
   return (
-    <div>
-      <h1>Dashboard</h1>
-
+    <div className="dashboard-container">
       <DashboardStats />
     </div>
   );

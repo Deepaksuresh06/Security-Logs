@@ -19,8 +19,7 @@ export default function Navbar() {
             <Shield className="brand-icon" size={20} />
             <span className="brand-dot"></span>
           </div>
-          <span className="brand-text">SECURE<span className="text-highlight">LOGS</span></span>
-          <span className="brand-badge">TEL-V1</span>
+          <span className="brand-text">Threat<span className="text-highlight">Lens</span></span>
         </Link>
 
         <ul className="navbar-nav">
