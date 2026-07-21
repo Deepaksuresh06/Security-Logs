@@ -175,7 +175,7 @@ export default function DashboardStats() {
                       verticalAlign="bottom" 
                       height={36} 
                       iconType="circle"
-                      formatter={(value, entry) => (
+                      formatter={(value) => (
                         <span style={{ color: "var(--text-secondary)", fontSize: "0.85rem" }}>{value}</span>
                       )}
                     />
