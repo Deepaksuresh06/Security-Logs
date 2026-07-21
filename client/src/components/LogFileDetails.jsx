@@ -26,21 +26,29 @@ export default function LogFileDetails({ logFileId }) {
     if (!log) return <p>Log File Not Found</p>;
 
     return (
-        <div>
-            <h2>Log Information</h2>
-
-            <p>Filename : {log.originalName}</p>
-            <p>Status : {log.status}</p>
-            <p>File Size : {log.fileSize} bytes</p>
-
-            <p>
-                Uploaded At :
-                {" "}
-                {new Date(log.createdAt).toLocaleString()}
-            </p>
-
+        <div className="cyber-card">
+            <h2 style={{ marginBottom: "1.25rem" }}>Log Information</h2>
+            <div className="info-grid">
+                <div className="info-item">
+                    <span className="info-label">Filename</span>
+                    <span className="info-value">{log.originalName}</span>
+                </div>
+                <div className="info-item">
+                    <span className="info-label">Status</span>
+                    <span className="info-value">{log.status}</span>
+                </div>
+                <div className="info-item">
+                    <span className="info-label">File Size</span>
+                    <span className="info-value">{log.fileSize} bytes</span>
+                </div>
+                <div className="info-item">
+                    <span className="info-label">Uploaded At</span>
+                    <span className="info-value">
+                        {new Date(log.createdAt).toLocaleString()}
+                    </span>
+                </div>
+            </div>
         </div>
-
     );
 
 }

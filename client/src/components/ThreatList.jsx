@@ -57,9 +57,9 @@ export default function ThreatList({ logFileId }) {
       <div className="table-header-panel">
         <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
           <ShieldAlert className="text-red pulse-icon" size={18} />
-          <h2>Threats Detected In Log File</h2>
+          <h2>Detected Threat Events</h2>
         </div>
-        <span className="badge badge-high">{threats.length} Matches Found</span>
+        <span className="badge badge-high">{threats.length} Events</span>
       </div>
       <div className="table-container" style={{ border: "none", borderRadius: "0" }}>
         <table className="cyber-table">
