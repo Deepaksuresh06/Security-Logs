@@ -1294,3 +1294,922 @@ hr {
   white-space: nowrap;
   vertical-align: middle;
 }
+/* =====================================================
+   THREATLENS PROCESSING MODAL
+   PART 1
+===================================================== */
+
+/* ===========================
+   MODAL OVERLAY
+=========================== */
+
+.modal-overlay{
+    position:fixed;
+    inset:0;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:24px;
+
+    background:rgba(0,0,0,.78);
+
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+
+    z-index:9999;
+
+    animation:modalFade .28s ease;
+}
+
+/* ===========================
+   MODAL CARD
+=========================== */
+
+.modal-card{
+
+    position:relative;
+
+    width:100%;
+    max-width:540px;
+
+    border-radius:18px;
+
+    padding:32px;
+
+    overflow:hidden;
+
+    animation:modalSlide .35s ease;
+}
+
+/* disable dashboard hover */
+
+.modal-card:hover{
+
+    transform:none;
+
+    border-color:var(--border-color);
+
+    background:var(--surface-card);
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.45);
+
+}
+
+.modal-card:hover::before{
+
+    height:0;
+
+}
+
+/* ===========================
+   CLOSE BUTTON
+=========================== */
+
+.modal-close-btn{
+
+    position:absolute;
+
+    top:18px;
+    right:18px;
+
+    width:36px;
+    height:36px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:transparent;
+
+    color:var(--text-muted);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.modal-close-btn:hover{
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+    transform:rotate(90deg);
+
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+.modal-header{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+    margin-bottom:12px;
+
+}
+
+.modal-header-icon{
+
+    color:#06B6D4;
+
+    flex-shrink:0;
+
+}
+
+.modal-title{
+
+    margin:0;
+
+    font-size:1.4rem;
+
+    font-weight:700;
+
+    color:#ffffff;
+
+    letter-spacing:.3px;
+
+}
+
+.modal-subtitle{
+
+    margin-top:6px;
+
+    margin-bottom:28px;
+
+    color:#94A3B8;
+
+    font-size:.92rem;
+
+    line-height:1.6;
+
+}
+
+/* ===========================
+   ANIMATIONS
+=========================== */
+
+@keyframes modalFade{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+@keyframes modalSlide{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(24px) scale(.96);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0) scale(1);
+
+    }
+
+}
+
+@keyframes spin{
+
+    from{
+
+        transform:rotate(0deg);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+@keyframes pulseStage{
+
+    0%{
+
+        box-shadow:
+        0 0 0 rgba(6,182,212,.08);
+
+    }
+
+    50%{
+
+        box-shadow:
+        0 0 24px rgba(6,182,212,.25);
+
+    }
+
+    100%{
+
+        box-shadow:
+        0 0 0 rgba(6,182,212,.08);
+
+    }
+
+}
+
+@keyframes successPop{
+
+    0%{
+
+        transform:scale(.6);
+
+        opacity:0;
+
+    }
+
+    60%{
+
+        transform:scale(1.08);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+}
+
+@keyframes fadeSuccess{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(15px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:none;
+
+    }
+
+}
+
+/* lock background scroll */
+
+body:has(.modal-overlay){
+
+    overflow:hidden;
+
+}
+
+/* =====================================================
+   THREATLENS PROCESSING MODAL
+   PART 2
+   Pipeline
+===================================================== */
+
+/* ===========================
+   PIPELINE
+=========================== */
+
+.pipeline-container{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:16px;
+
+    margin:30px 0;
+
+    position:relative;
+
+}
+
+/* ===========================
+   STAGE CARD
+=========================== */
+
+.pipeline-stage{
+
+    position:relative;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+    padding:16px 18px;
+
+    border-radius:14px;
+
+    background:#131822;
+
+    border:1px solid rgba(255,255,255,.05);
+
+    transition:all .35s ease;
+
+}
+
+/* ===========================
+   CONNECTOR
+=========================== */
+
+.pipeline-stage:not(:last-child)::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:33px;
+
+    bottom:-18px;
+
+    width:2px;
+
+    height:18px;
+
+    background:rgba(255,255,255,.08);
+
+}
+
+/* connector after completed */
+
+.pipeline-completed:not(:last-child)::after{
+
+    background:#22C55E;
+
+}
+
+/* connector after active */
+
+.pipeline-active:not(:last-child)::after{
+
+    background:#06B6D4;
+
+}
+
+/* ===========================
+   INACTIVE
+=========================== */
+
+.pipeline-inactive{
+
+    opacity:.45;
+
+}
+
+/* ===========================
+   ACTIVE
+=========================== */
+
+.pipeline-active{
+
+    border-color:#06B6D4;
+
+    background:rgba(6,182,212,.08);
+
+    animation:pulseStage 1.8s infinite;
+
+}
+
+/* ===========================
+   COMPLETED
+=========================== */
+
+.pipeline-completed{
+
+    border-color:#22C55E;
+
+    background:rgba(34,197,94,.08);
+
+}
+
+/* ===========================
+   LEFT GLOW BAR
+=========================== */
+
+.stage-active-glow{
+
+    position:absolute;
+
+    left:0;
+
+    top:0;
+
+    bottom:0;
+
+    width:4px;
+
+    border-radius:0 6px 6px 0;
+
+    background:#06B6D4;
+
+    box-shadow:0 0 14px rgba(6,182,212,.5);
+
+}
+
+/* ===========================
+   ICON AREA
+=========================== */
+
+.stage-indicator-wrapper{
+
+    width:34px;
+
+    height:34px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    flex-shrink:0;
+
+}
+
+/* ===========================
+   SPINNER
+=========================== */
+
+.stage-icon-spinner{
+
+    color:#06B6D4;
+
+    animation:spin .9s linear infinite;
+
+}
+
+/* ===========================
+   COMPLETED ICON
+=========================== */
+
+.stage-icon-completed{
+
+    color:#22C55E;
+
+}
+
+/* ===========================
+   INACTIVE DOT
+=========================== */
+
+.stage-dot-inactive{
+
+    width:12px;
+
+    height:12px;
+
+    border-radius:50%;
+
+    background:#475569;
+
+}
+
+/* ===========================
+   TEXT
+=========================== */
+
+.stage-info{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:4px;
+
+    flex:1;
+
+}
+
+.stage-label{
+
+    font-size:.98rem;
+
+    font-weight:600;
+
+    color:#F8FAFC;
+
+}
+
+.pipeline-active .stage-label{
+
+    color:#06B6D4;
+
+}
+
+.pipeline-completed .stage-label{
+
+    color:#22C55E;
+
+}
+
+.stage-status-text{
+
+    font-size:.78rem;
+
+    color:#94A3B8;
+
+    line-height:1.4;
+
+}
+
+/* ===========================
+   EXTRA GLOW
+=========================== */
+
+.pipeline-active .stage-icon-spinner{
+
+    filter:drop-shadow(0 0 8px rgba(6,182,212,.55));
+
+}
+
+.pipeline-completed .stage-icon-completed{
+
+    filter:drop-shadow(0 0 8px rgba(34,197,94,.45));
+
+}
+
+/* =====================================================
+   THREATLENS PROCESSING MODAL
+   PART 3
+   Success • Error • Warning • Buttons
+===================================================== */
+
+
+/* ===========================
+   SUCCESS STATE
+=========================== */
+
+.modal-completed-state{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:20px;
+
+    padding:18px 0;
+
+    animation:fadeSuccess .35s ease;
+
+}
+
+/* Success Icon Circle */
+
+.modal-success-icon-wrapper{
+
+    width:92px;
+
+    height:92px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:rgba(34,197,94,.12);
+
+    border:2px solid rgba(34,197,94,.28);
+
+    animation:successPop .45s ease;
+
+}
+
+.modal-success-icon{
+
+    color:#22C55E;
+
+}
+
+/* Success Heading */
+
+.modal-completed-title{
+
+    margin:0;
+
+    font-size:1.35rem;
+
+    font-weight:700;
+
+    color:#22C55E;
+
+}
+
+.modal-completed-state p{
+
+    margin-top:-10px;
+
+    color:#CBD5E1;
+
+    font-size:.9rem;
+
+}
+
+
+/* ===========================
+   VIEW REPORT BUTTON
+=========================== */
+
+.modal-action-btn{
+
+    margin-top:8px;
+
+    width:100%;
+
+    padding:14px;
+
+    border-radius:12px;
+
+    font-size:.95rem;
+
+    font-weight:700;
+
+}
+
+
+/* ===========================
+   ERROR STATE
+=========================== */
+
+.modal-error-state{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    gap:18px;
+
+    padding:24px 0;
+
+}
+
+.modal-error-icon{
+
+    color:#EF4444;
+
+}
+
+.modal-error-text{
+
+    color:#CBD5E1;
+
+    line-height:1.6;
+
+    max-width:320px;
+
+}
+
+
+/* ===========================
+   WARNING PANEL
+=========================== */
+
+.modal-warning{
+
+    margin-top:28px;
+
+    display:flex;
+
+    gap:12px;
+
+    align-items:flex-start;
+
+    padding:16px;
+
+    border-radius:12px;
+
+    background:rgba(245,158,11,.08);
+
+    border:1px solid rgba(245,158,11,.18);
+
+    color:#CBD5E1;
+
+    font-size:.83rem;
+
+    line-height:1.7;
+
+}
+
+.modal-warning-icon{
+
+    color:#F59E0B;
+
+    flex-shrink:0;
+
+    margin-top:2px;
+
+}
+
+
+/* ===========================
+   OPTIONAL INFO PANEL
+=========================== */
+
+.modal-info{
+
+    margin-top:20px;
+
+    padding:14px;
+
+    border-radius:12px;
+
+    background:rgba(6,182,212,.06);
+
+    border:1px solid rgba(6,182,212,.18);
+
+    color:#CBD5E1;
+
+    font-size:.82rem;
+
+    line-height:1.7;
+
+}
+
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width:640px){
+
+.modal-card{
+
+    padding:24px;
+
+}
+
+.modal-title{
+
+    font-size:1.18rem;
+
+}
+
+.pipeline-stage{
+
+    padding:14px;
+
+}
+
+.stage-label{
+
+    font-size:.9rem;
+
+}
+
+.stage-status-text{
+
+    font-size:.75rem;
+
+}
+
+.modal-warning{
+
+    font-size:.78rem;
+
+}
+
+.modal-action-btn{
+
+    padding:13px;
+
+}
+
+}
+
+
+/* ===========================
+   SMALL POLISH
+=========================== */
+
+.pipeline-stage:hover{
+
+    transform:translateX(4px);
+
+}
+
+.pipeline-completed:hover{
+
+    border-color:#22C55E;
+
+}
+
+.pipeline-active:hover{
+
+    border-color:#06B6D4;
+
+}
+
+.modal-action-btn:hover{
+
+    transform:translateY(-2px);
+
+}
+
+.modal-action-btn:active{
+
+    transform:translateY(0);
+
+}
+
+.modal-success-icon-wrapper:hover{
+
+    box-shadow:
+
+    0 0 28px rgba(34,197,94,.28);
+
+}
+
+
+/* ===========================
+   ELAPSED TIMER (OPTIONAL)
+=========================== */
+
+.modal-timer{
+
+    margin-top:10px;
+
+    text-align:center;
+
+    font-size:.8rem;
+
+    color:#94A3B8;
+
+    letter-spacing:.08em;
+
+}
+
+
+/* ===========================
+   PROCESS TITLE TAG
+=========================== */
+
+.modal-process-tag{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:6px 12px;
+
+    border-radius:999px;
+
+    background:rgba(6,182,212,.08);
+
+    color:#06B6D4;
+
+    font-size:.75rem;
+
+    font-weight:600;
+
+    margin-bottom:14px;
+
+}

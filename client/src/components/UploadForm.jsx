@@ -2,6 +2,7 @@ import React, { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { uploadLog } from "../api/api";
 import { UploadCloud, FileText, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
+import ProcessingModal from "./ProcessingModal";
 
 export default function UploadForm() {
   const navigate = useNavigate();
@@ -10,6 +11,7 @@ export default function UploadForm() {
   const [dragging, setDragging] = useState(false);
   const [status, setStatus] = useState("");
   const [statusType, setStatusType] = useState(""); // "info", "success", "error"
+  const [processingLogFileId, setProcessingLogFileId] = useState(null);
 
   const inputRef = useRef();
 
@@ -70,12 +72,11 @@ export default function UploadForm() {
         return;
       }
 
-      setStatus("Log uploaded successfully. Redirecting...");
+      setStatus("Log uploaded successfully.");
       setStatusType("success");
       setFile(null);
 
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      navigate(`/logs/${logFileId}`);
+      setProcessingLogFileId(logFileId);
     } catch (err) {
       console.error(err);
       setStatus("Upload failed. Make sure the server is healthy.");
@@ -142,6 +143,14 @@ export default function UploadForm() {
           {statusType === "loading" ? "Uploading..." : "Inject Log File"}
         </button>
       </div>
+
+      {processingLogFileId && (
+        <ProcessingModal
+          logFileId={processingLogFileId}
+          onCompleted={(id) => navigate(`/logs/${id}`)}
+          onClose={() => setProcessingLogFileId(null)}
+        />
+      )}
     </div>
   );
 }
